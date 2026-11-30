@@ -1,3 +1,20 @@
+(function () {
+    function updateCopyrightYear() {
+        var year = new Date().getFullYear();
+        document.querySelectorAll('.copyright-text').forEach(function (element) {
+            element.textContent = element.textContent.replace(/(Copyright\s*\u00a9\s*)\d{4}/, function (match, prefix) {
+                return prefix + year;
+            });
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', updateCopyrightYear);
+    } else {
+        updateCopyrightYear();
+    }
+})();
+
 /*-----------------------------------------------------------------------------------
     Template Name: Landio - Multipurpose Landing Page HTML Template
     Template URI: https://webtend.net/demo/html/landio/
